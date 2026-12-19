@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudySprint - Smart Study Planner</title>
+    <link rel="stylesheet" href="style.css">
+  <!-- PHASE 10 - PWA SETTINGS -->
+
+<link rel="manifest" href="manifest.json">
+
+<meta name="theme-color" content="#151E30">
+
+<meta name="mobile-web-app-capable" content="yes">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<meta name="apple-mobile-web-app-title" content="StudySprint">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo">Study<span>Sprint</span> 🚀</div>
+        <div class="profile">P</div>
+    </header>
+
+    <main class="container">
+
+      
+        <!-- PHASE 8 - STUDENT PROFILE & SETTINGS -->
+
+        <section class="section">
+            <h2 class="section-title">👤 Student Profile & Settings</h2>
+
+            <div class="panel profile-settings">
+
+                <form id="profileForm">
+
+                    <label for="studentName">Student Name</label>
+                    <input
+                        type="text"
+                        id="studentName"
+                        placeholder="Enter your name"
+                        required
+                    >
+
+                    <label for="studentClass">Class / Standard</label>
+                    <input
+                        type="text"
+                        id="studentClass"
+                        placeholder="Example: 12th Standard"
+                    >
+
+                    <label for="dailyGoal">Daily Study Goal (Minutes)</label>
+                    <input
+                        type="number"
+                        id="dailyGoal"
+                        placeholder="Example: 120"
+                        min="1"
+                        required
+                    >
+
+                    <button type="submit" class="add-btn">
+                        💾 Save Profile & Settings
+                    </button>
+
+                    <p id="profileStatus"></p>
+
+                </form>
+
+            </div>
+        </section>
+
+        <!-- END OF PHASE 8 PROFILE SECTION -->
+
+        <section class="welcome">
+            <p class="small-text">YOUR PERSONAL STUDY SPACE</p>
+            <h1>Hello, Student! 👋</h1>
+            <p>Ready to make today productive?</p>
+        </section>
+      
+      <p id="dailyGoalDisplay">Daily Study Goal: Not set</p>
+     
+      <section class="goal-card">
+            <div class="goal-top">
+                <div>
+                    <p>Weekly Study Goal</p>
+                    <h2>10 Hours</h2>
+                </div>
+                <div class="goal-icon">🎯</div>
+            </div>
+
+          <div class="progress-info">
+             <span id="weeklyCompleted">0 hours completed</span>
+             <span id="weeklyPercent">0%</span>
+           </div>
+
+          <div class="progress-bar">
+    <div class="progress-fill" id="weeklyProgressFill"></div>
+</div>
+        </section>
+
+<section class="section">
+    <h2 class="section-title">➕ Add Study Session</h2>
+
+    <div class="panel">
+        <form id="studyForm">
+
+            <label for="studyDate">Study Date</label>
+            <input type="date" id="studyDate" required>
+
+            <label for="subject">Select Subject</label>
+            <select id="subject" required>
+                <option value="">Choose Subject</option>
+                <option value="Physics">Physics</option>
+                <option value="Chemistry">Chemistry</option>
+                <option value="Mathematics">Mathematics</option>
+                <option value="Computer Science">Computer Science</option>
+                <option value="English">English</option>
+            </select>
+
+            <label for="minutes">Minutes Studied</label>
+            <input
+                type="number"
+                id="minutes"
+                placeholder="Example: 45"
+                min="1"
+                required
+            >
+
+            <label for="confidence">Your Confidence (1–5)</label>
+            <select id="confidence" required>
+                <option value="">Select Confidence</option>
+                <option value="1">1 - Very Low</option>
+                <option value="2">2 - Low</option>
+                <option value="3">3 - متوسط / Average</option>
+                <option value="4">4 - Good</option>
+                <option value="5">5 - Excellent</option>
+            </select>
+
+            <button type="submit" class="add-btn">
+                + Save Study Session
+            </button>
+
+        </form>
+    </div>
+</section>
+
+        <h2 class="section-title">Your Overview</h2>
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <span>📚</span>
+                <p>Total Study Time</p>
+                <h2>0 hrs</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>📅</span>
+                <p>Study Sessions</p>
+                <h2>0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>🔥</span>
+                <p>Study Streak</p>
+                <h2>0 Days</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>🎯</span>
+                <p>Weekly Target</p>
+                <h2>10 hrs</h2>
+            </div>
+
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Subject Analytics</h2>
+
+            <div class="panel">
+                <p class="muted">Study time per subject</p>
+
+                <div class="empty-chart" id="subjectChart">
+                    <span>📊</span>
+                    <p>Your study chart will appear here.</p>
+                    <small>Add study sessions to see your analytics.</small>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Recent Sessions</h2>
+
+            <div class="panel empty-history" id="recentSessions">
+                <span>📝</span>
+                <p>No study sessions yet.</p>
+                <small>Your saved sessions will appear here.</small>
+            </div>
+        </section>
+
+<section class="section">
+    <h2 class="section-title">🔔 Study Reminders</h2>
+
+    <div class="panel reminder-panel">
+
+        <label for="reminderTime">
+            Choose Study Reminder Time
+        </label>
+
+        <input
+            type="time"
+            id="reminderTime"
+        >
+
+        <button
+            type="button"
+            id="enableReminder"
+            class="add-btn"
+        >
+            Enable Reminder
+        </button>
+
+        <p id="reminderStatus">
+            Reminders are currently disabled.
+        </p>
+
+    </div>
+</section>
+
+        <footer>
+            <p>Made with ❤️ for smarter learning</p>
+            <small>StudySprint © 2026</small>
+        </footer>
+
+    </main>
+       <script src="script.js"></script>
+</body>
+</html>

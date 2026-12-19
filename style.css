@@ -1,0 +1,513 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0B1120;
+    color: #F8FAFC;
+    font-family: Arial, sans-serif;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background: #151E30;
+    border-bottom: 1px solid #26334A;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #9B8AFF;
+}
+
+.profile {
+    background: #765CF5;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+    padding: 20px;
+}
+
+.welcome {
+    margin: 25px 0;
+}
+
+.small-text {
+    color: #9B8AFF;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.welcome h1 {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.welcome p:last-child {
+    color: #94A3B8;
+}
+
+.goal-card {
+    background: linear-gradient(135deg, #5944C8, #293E86);
+    padding: 22px;
+    border-radius: 18px;
+    margin-bottom: 30px;
+}
+
+.goal-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.goal-top p {
+    color: #E0DDFF;
+    margin-bottom: 10px;
+}
+
+.goal-top h2 {
+    font-size: 28px;
+}
+
+.goal-icon {
+    font-size: 35px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin: 25px 0 10px;
+    font-size: 12px;
+}
+
+.progress-bar {
+    height: 9px;
+    background: #FFFFFF40;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: #FFFFFF;
+    border-radius: 20px;
+}
+
+.section-title {
+    font-size: 19px;
+    margin-bottom: 16px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: #151E30;
+    border: 1px solid #26334A;
+    padding: 18px;
+    border-radius: 15px;
+}
+
+.stat-card span {
+    font-size: 25px;
+}
+
+.stat-card p {
+    color: #94A3B8;
+    font-size: 12px;
+    margin: 13px 0 8px;
+}
+
+.stat-card h2 {
+    font-size: 21px;
+}
+
+.section {
+    margin-bottom: 30px;
+}
+
+.panel {
+    background: #151E30;
+    border: 1px solid #26334A;
+    border-radius: 15px;
+    padding: 20px;
+}
+
+.muted {
+    color: #94A3B8;
+    font-size: 13px;
+}
+
+.empty-chart,
+.empty-history {
+    text-align: center;
+    padding: 30px 10px;
+}
+
+.empty-chart span,
+.empty-history span {
+    font-size: 35px;
+}
+
+.empty-chart p,
+.empty-history p {
+    margin: 12px 0 8px;
+    font-weight: bold;
+}
+
+.empty-chart small,
+.empty-history small {
+    color: #94A3B8;
+    font-size: 12px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 10px;
+    color: #94A3B8;
+    font-size: 12px;
+}
+
+footer small {
+    display: block;
+    margin-top: 8px;
+}
+
+@media (min-width: 600px) {
+    .stats {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* Study Session Form */
+
+#studyForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#studyForm label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #CBD5E1;
+    margin-top: 8px;
+}
+
+#studyForm input,
+#studyForm select {
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid #334155;
+    background: #0B1120;
+    color: white;
+    font-size: 15px;
+    outline: none;
+}
+
+#studyForm input:focus,
+#studyForm select:focus {
+    border-color: #9B8AFF;
+}
+
+.add-btn {
+    background: linear-gradient(135deg, #765CF5, #5141C9);
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 15px;
+    cursor: pointer;
+}
+
+/* Phase 4 - Edit and Delete Sessions */
+
+.session-item {
+    background: #1c263b;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 16px;
+    margin-top: 15px;
+}
+
+.session-item p {
+    color: #e2e8f0;
+    line-height: 1.7;
+}
+
+.session-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.session-btn {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 9px;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.edit-btn {
+    background: #6246d8;
+}
+
+.delete-btn {
+    background: #dc3545;
+}
+
+.session-btn:active {
+    opacity: 0.75;
+}
+
+/* =================================
+   PHASE 5 - STUDY REMINDERS
+================================= */
+
+.reminder-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.reminder-panel label {
+    color: #cbd5e1;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.reminder-panel input[type="time"] {
+    width: 100%;
+    padding: 18px;
+    border: 2px solid #334155;
+    border-radius: 15px;
+    background: #0b1020;
+    color: white;
+    font-size: 18px;
+    box-sizing: border-box;
+}
+
+.reminder-panel input[type="time"]:focus {
+    outline: none;
+    border-color: #8b5cf6;
+}
+
+.reminder-panel button {
+    width: 100%;
+}
+
+#reminderStatus {
+    color: #94a3b8;
+    font-size: 15px;
+    margin: 5px 0;
+    line-height: 1.5;
+}
+
+/* =====================================
+   PHASE 8 - PROFILE & SETTINGS
+===================================== */
+
+.profile-settings {
+    margin-top: 15px;
+}
+
+.profile-settings label {
+    display: block;
+    font-weight: 600;
+    margin-top: 15px;
+    margin-bottom: 7px;
+}
+
+.profile-settings input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dce3ec;
+    border-radius: 10px;
+    font-size: 15px;
+    outline: none;
+    box-sizing: border-box;
+    background: #ffffff;
+}
+
+.profile-settings input:focus {
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+.profile-settings .add-btn {
+    width: 100%;
+    margin-top: 20px;
+    cursor: pointer;
+}
+
+#profileStatus {
+    margin-top: 12px;
+    font-size: 14px;
+    text-align: center;
+    color: #16a34a;
+}
+
+/* END PHASE 8 CSS */
+
+/* PHASE 8 - DAILY GOAL DISPLAY */
+
+#dailyGoalDisplay {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 10px 16px;
+    background: rgba(124, 92, 255, 0.15);
+    color: #a78bfa;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* ==========================================
+   PHASE 9 - MOBILE OPTIMIZATION
+========================================== */
+
+/* Prevent horizontal scrolling */
+
+html {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+/* Better mobile container */
+
+.container {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+/* Better button touch areas */
+
+button {
+    min-height: 44px;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Session buttons */
+
+.session-actions {
+    flex-wrap: wrap;
+}
+
+.session-btn {
+    flex: 1;
+    min-width: 100px;
+}
+
+/* Better form spacing */
+
+input,
+select {
+    max-width: 100%;
+    min-height: 44px;
+}
+
+/* Mobile screen improvements */
+
+@media (max-width: 480px) {
+
+    .header {
+        padding: 15px;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .container {
+        padding: 15px;
+    }
+
+    .welcome h1 {
+        font-size: 24px;
+        overflow-wrap: anywhere;
+    }
+
+    .goal-card {
+        padding: 18px;
+    }
+
+    .stat-card {
+        padding: 14px;
+    }
+
+    .stat-card h2 {
+        font-size: 18px;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+
+    .section-title {
+        font-size: 18px;
+    }
+
+    .session-actions {
+        gap: 8px;
+    }
+
+    .session-btn {
+        padding: 12px;
+        font-size: 13px;
+    }
+
+    .profile-settings input {
+        font-size: 16px;
+    }
+
+}
+
+/* Tablet and desktop improvements */
+
+@media (min-width: 768px) {
+
+    .container {
+        padding: 25px;
+    }
+
+    .section-title {
+        font-size: 21px;
+    }
+
+}
+
+/* END PHASE 9 MOBILE OPTIMIZATION */
